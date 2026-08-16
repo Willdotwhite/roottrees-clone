@@ -1,0 +1,24 @@
+using R3;
+using UnityEngine;
+
+namespace DotwoGames
+{
+    ///
+    /// View: stateless (except local), driven by services
+    ///
+    public class #SCRIPTNAME#
+    {
+        #region Members
+        #endregion Members
+         
+        #region Properties
+        #endregion Properties
+ 
+        #region Methods
+        #endregion Methods
+ 
+        #region Helpers
+        #endregion Helpers
+    }
+
+}

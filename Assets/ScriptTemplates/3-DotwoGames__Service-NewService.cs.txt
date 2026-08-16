@@ -1,0 +1,23 @@
+using UnityEngine;
+
+namespace DotwoGames
+{
+    ///
+    /// Data registry: compile-time stateless data source
+    ///
+    public class #SCRIPTNAME#
+    {
+        #region Members
+        #endregion Members
+         
+        #region Properties
+        #endregion Properties
+ 
+        #region Methods
+        #endregion Methods
+ 
+        #region Helpers
+        #endregion Helpers
+    }
+
+}

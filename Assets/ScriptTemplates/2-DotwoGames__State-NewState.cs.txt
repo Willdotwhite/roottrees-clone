@@ -1,0 +1,25 @@
+using R3;
+using UnityEngine;
+
+namespace DotwoGames
+{
+    ///
+    /// State: runtime mutable state data source
+    /// Updated by events from Service classes
+    ///
+    public class #SCRIPTNAME#
+    {
+        #region Members
+        #endregion Members
+         
+        #region Properties
+        #endregion Properties
+ 
+        #region Methods
+        #endregion Methods
+ 
+        #region Helpers
+        #endregion Helpers
+    }
+
+}
