@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DotwoGames
 {
     ///
-    /// Service: ephemeral state, read-only Observable data
+    /// View: read from Service
     ///
     public class #SCRIPTNAME#
     {

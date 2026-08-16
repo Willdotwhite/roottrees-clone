@@ -1,16 +1,14 @@
+using Common;
+using Reflex.Core;
 using UnityEngine;
 
-public class RootInstaller : MonoBehaviour
+public class RootInstaller : MonoBehaviour, IInstaller
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        
-    }
+        SceneChangeService sceneChangeService = new SceneChangeService();
+        containerBuilder.RegisterValue(sceneChangeService, new[] { typeof(SceneChangeService) });
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        sceneChangeService.Setup();
     }
 }
