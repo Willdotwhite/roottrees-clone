@@ -1,0 +1,25 @@
+using System;
+
+namespace Settings
+{
+    /// <summary>
+    ///     Settings options, mostly debug for now
+    /// </summary>
+    [Serializable]
+    public class SettingsState
+    {
+        public int Version = 1;
+
+        #region Audio
+
+        public float MasterVolume01 = 0.8f;
+
+        #endregion
+
+        // WARN: This only works as long as SettingsState uses primitives!
+        public SettingsState Clone()
+        {
+            return (SettingsState)MemberwiseClone();
+        }
+    }
+}
