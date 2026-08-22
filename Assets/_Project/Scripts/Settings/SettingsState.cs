@@ -10,16 +10,19 @@ namespace Settings
     {
         public int Version = 1;
 
-        #region Audio
-
-        public float MasterVolume01 = 0.8f;
-
-        #endregion
-
         // WARN: This only works as long as SettingsState uses primitives!
         public SettingsState Clone()
         {
             return (SettingsState)MemberwiseClone();
         }
+
+        #region Audio
+
+        public float MasterVolume01 = 0.8f;
+        public float MusicVolume01 = 0.8f;
+        public float SFXVolume01 = 0.8f;
+        public float DialogueVolume01 = 0.8f;
+
+        #endregion
     }
 }

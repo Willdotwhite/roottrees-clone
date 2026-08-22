@@ -10,6 +10,9 @@ namespace Settings
         {
             // etc etc etc
             state.MasterVolume01 = Mathf.Clamp01(state.MasterVolume01);
+            state.MusicVolume01 = Mathf.Clamp01(state.MusicVolume01);
+            state.SFXVolume01 = Mathf.Clamp01(state.SFXVolume01);
+            state.DialogueVolume01 = Mathf.Clamp01(state.DialogueVolume01);
         }
 
         public bool TryMigrate(SettingsState state, out SettingsState migrated)

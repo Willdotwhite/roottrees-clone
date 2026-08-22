@@ -1,3 +1,4 @@
+using System;
 using Reflex.Attributes;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,8 +8,18 @@ namespace Settings.Views
     [RequireComponent(typeof(Slider))]
     public class VolumeSliderView : MonoBehaviour
     {
+        public enum VolumeSliderTarget
+        {
+            MasterVolume,
+            Music,
+            SFX,
+            Dialogue
+        }
+
         [SerializeField] private int numberOfSteps = 10;
         [SerializeField] private Slider slider;
+        [SerializeField] private VolumeSliderTarget target;
+
         [Inject] private ISettingsCommand _command;
         [Inject] private ISettingsQuery _query;
 
@@ -22,7 +33,7 @@ namespace Settings.Views
 
         private void Start()
         {
-            slider.SetValueWithoutNotify(Mathf.Round(_query.Current.MasterVolume01 * numberOfSteps));
+            slider.SetValueWithoutNotify(Mathf.Round(GetCurrentTargetValue01() * numberOfSteps));
             slider.onValueChanged.AddListener(OnSliderValueChanged);
             _query.OnSettingsChanged += OnSettingsChanged;
         }
@@ -34,23 +45,54 @@ namespace Settings.Views
             if (_query != null) _query.OnSettingsChanged -= OnSettingsChanged;
         }
 
+        private float GetCurrentTargetValue01()
+        {
+            return target switch
+            {
+                VolumeSliderTarget.MasterVolume => _query.Current.MasterVolume01,
+                VolumeSliderTarget.Music => _query.Current.MusicVolume01,
+                VolumeSliderTarget.SFX => _query.Current.SFXVolume01,
+                VolumeSliderTarget.Dialogue => _query.Current.DialogueVolume01,
+                _ => throw new ArgumentOutOfRangeException()
+            };
+        }
+
         private void OnSliderValueChanged(float value)
         {
             // Escape early if value is unchanged (for a float)
             float value01 = value / numberOfSteps;
-            if (Mathf.Approximately(_query.Current.MasterVolume01, value01)) return;
+            if (Mathf.Approximately(GetCurrentTargetValue01(), value01)) return;
 
             // Force slider to match actual value exactly
             slider.SetValueWithoutNotify(value);
 
-            // TODO: Could this be made generic for all sliders?
-            _command.Stage(state => state.MasterVolume01 = value01);
+            _command.Stage(state =>
+            {
+                switch (target)
+                {
+                    case VolumeSliderTarget.MasterVolume:
+                        state.MasterVolume01 = value01;
+                        break;
+                    case VolumeSliderTarget.Music:
+                        state.MusicVolume01 = value01;
+                        break;
+                    case VolumeSliderTarget.SFX:
+                        state.SFXVolume01 = value01;
+                        break;
+                    case VolumeSliderTarget.Dialogue:
+                        state.DialogueVolume01 = value01;
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException();
+                }
+            });
         }
 
         private void OnSettingsChanged(SettingsState newState)
         {
             // Keep UI correct if settings modified elsewhere (e.g. 'Reset To Default')
-            slider.SetValueWithoutNotify(newState.MasterVolume01 * numberOfSteps);
+            float value = GetCurrentTargetValue01() * numberOfSteps;
+            slider.SetValueWithoutNotify(value);
         }
     }
 }
