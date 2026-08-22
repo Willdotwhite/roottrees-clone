@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace Settings
 {
@@ -15,6 +16,14 @@ namespace Settings
         {
             return (SettingsState)MemberwiseClone();
         }
+
+        #region Video
+
+        public int ResolutionWidth;
+        public int ResolutionHeight;
+        public FullScreenMode FullScreenMode;
+
+        #endregion
 
         #region Audio
 
