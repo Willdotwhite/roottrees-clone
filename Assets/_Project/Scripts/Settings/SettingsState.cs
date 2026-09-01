@@ -22,6 +22,8 @@ namespace Settings
         public int ResolutionWidth;
         public int ResolutionHeight;
         public FullScreenMode FullScreenMode;
+        public bool RunInBackground;
+        public int UIScaleTenth = 10; // mult by 10 ==> %
 
         #endregion
 
