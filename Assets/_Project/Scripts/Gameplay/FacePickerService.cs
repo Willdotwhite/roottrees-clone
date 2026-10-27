@@ -1,6 +1,6 @@
 ﻿namespace Gameplay
 {
-    public class FacePickerService
+    public class FacePickerService : IService
     {
         private readonly CharacterState _state;
         private readonly FacePickerView _view;

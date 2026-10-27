@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ab131a4db5c408c9d281e36aceb834c, type: 3}
   m_Name: CharacterData 3
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Characters.CharacterData
-  name: 
+  name: Franchesca the Fox
   face: {fileID: 21300000, guid: 8448009756af84045a37cbc6af8e31b9, type: 3}

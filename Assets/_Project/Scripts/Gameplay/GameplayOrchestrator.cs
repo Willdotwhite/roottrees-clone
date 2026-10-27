@@ -6,8 +6,6 @@ namespace Gameplay
 {
     public class GameplayOrchestrator : MonoBehaviour
     {
-        [SerializeField] private FacePickerView pickerView;
-
         private Container _rootContainer;
 
         [Inject]
@@ -19,8 +17,10 @@ namespace Gameplay
         private void Start()
         {
             // TODO: Better way to manage this
-            FacePickerService service = _rootContainer.Resolve<FacePickerService>();
-            service.Start();
+            foreach (IService service in _rootContainer.All<IService>())
+            {
+                service.Start();
+            }
         }
     }
 }

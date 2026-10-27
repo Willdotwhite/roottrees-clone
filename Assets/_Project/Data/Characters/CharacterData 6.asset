@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ab131a4db5c408c9d281e36aceb834c, type: 3}
   m_Name: CharacterData 6
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Characters.CharacterData
-  name: 
+  name: Rory the Reindeer
   face: {fileID: 21300000, guid: 9af4354e0292141808ba7ec5fcc7facb, type: 3}
